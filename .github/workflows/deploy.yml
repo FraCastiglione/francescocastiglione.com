@@ -20,6 +20,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install, build, and upload site
+        env:
+          PUBLIC_GOATCOUNTER_CODE: ${{ vars.PUBLIC_GOATCOUNTER_CODE }}
         uses: withastro/action@3eafd002e65cc31b4f0eae0bb05450d521562247 # v6
       - name: Audit dependencies
         run: pnpm audit:dependencies
