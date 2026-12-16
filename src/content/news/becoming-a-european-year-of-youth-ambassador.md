@@ -47,4 +47,4 @@ The ambassador role continued beyond the launch through institutional visits, pu
 
 The experience strengthened a principle that continues to guide my work: participation is most meaningful when information becomes an invitation, and when an invitation gives people a real way to contribute.
 
-Learn more about the [European Year of Youth Ambassador Network](https://agenziagioventu.gov.it/ambassador-anno-europeo-giovani-2022/) and the [Italian launch event](https://giovani2030.it/iniziativa/partecipa-allevento-di-lancio-anno-europeo-dei-giovani/).
+Learn more about the [European Year of Youth Ambassador Network](https://agenziagioventu.gov.it/ambassador-anno-europeo-giovani-2022/).

@@ -20,6 +20,12 @@ const getRoleCategory = (role: string) => {
   if (['participant', 'adult learner', 'member of the european parliament'].some((label) => name.includes(label))) return 'participant';
   return 'contributor';
 };
+const searchText = ({ data }: CollectionEntry<'projects'>) => [
+  data.title, data.summary, data.program, getProgramCategory(data.program),
+  data.role, getRoleCategory(data.role), data.activityType, data.yearLabel,
+  ...data.locations.flatMap(({ city, country }) => [city, country]),
+  ...data.organisations, ...data.skills,
+].join(' ');
 const getYear = (project: CollectionEntry<'projects'>) => String(project.data.sortDate?.getUTCFullYear() ?? project.data.yearLabel.match(/(?:19|20)\d{2}/)?.[0] ?? '');
 const years = [...new Set(projects.map(getYear).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
 const programFilters = [
@@ -70,14 +76,10 @@ const roleFilters = [
       <div
         data-project-item
         data-project-id={project.id}
-        data-title={project.data.title.toLowerCase()}
-        data-summary={project.data.summary.toLowerCase()}
+        data-search={searchText(project)}
         data-program={getProgramCategory(project.data.program)}
-        data-program-name={project.data.program.toLowerCase()}
         data-role={getRoleCategory(project.data.role)}
-        data-country={project.data.locations.map((location) => location.country.toLowerCase()).join('|')}
         data-year={getYear(project)}
-        data-skills={project.data.skills.join('|').toLowerCase()}
       >
         <ProjectCard project={project} index={index} />
       </div>
@@ -97,14 +99,10 @@ const roleFilters = [
           class="project-list__row"
           data-project-item
           data-project-id={project.id}
-          data-title={project.data.title.toLowerCase()}
-          data-summary={project.data.summary.toLowerCase()}
+          data-search={searchText(project)}
           data-program={category}
-          data-program-name={project.data.program.toLowerCase()}
           data-role={getRoleCategory(project.data.role)}
-          data-country={project.data.locations.map((location) => location.country.toLowerCase()).join('|')}
           data-year={getYear(project)}
-          data-skills={project.data.skills.join('|').toLowerCase()}
         >
           <a class:list={['project-list__media', `project-list__media--${category}`, { 'project-list__media--placeholder': !project.data.image }]} href={`/projects/${project.id}/`} tabindex="-1" aria-hidden="true">
             {project.data.image ? <img src={project.data.image} alt="" loading="lazy" decoding="async" style={`object-fit: ${project.data.imageFit}; object-position: ${project.data.imagePosition ?? 'center center'}`} /> : <span>{getYear(project)}</span>}
@@ -124,6 +122,8 @@ const roleFilters = [
 </section>
 
 <script>
+  const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
   document.querySelectorAll<HTMLElement>('[data-project-explorer]').forEach((explorer) => {
     const search = explorer.querySelector<HTMLInputElement>('[data-project-search]');
     const selects = [...explorer.querySelectorAll<HTMLSelectElement>('[data-filter]')];
@@ -132,12 +132,12 @@ const roleFilters = [
     const empty = explorer.querySelector<HTMLElement>('[data-project-empty]');
 
     const applyFilters = () => {
-      const query = search?.value.trim().toLowerCase() ?? '';
+      const query = normalize(search?.value.trim() ?? '');
       const filters = Object.fromEntries(selects.map((select) => [select.dataset.filter ?? '', select.value]));
       const visibleIds = new Set<string>();
 
       items.forEach((item) => {
-        const haystack = [item.dataset.title, item.dataset.summary, item.dataset.program, item.dataset.programName, item.dataset.role, item.dataset.country, item.dataset.year, item.dataset.skills].join(' ');
+        const haystack = normalize([item.dataset.search, item.dataset.year].join(' '));
         const matchesQuery = !query || haystack.includes(query);
         const matchesFilters = Object.entries(filters).every(([key, value]) => !value || item.dataset[key] === value);
         const visible = matchesQuery && matchesFilters;
@@ -198,7 +198,6 @@ const roleFilters = [
     width: 100%;
     padding: 0.55rem 0;
     border: 0;
-    outline: 0;
     color: var(--ink);
     background: transparent;
     font: inherit;

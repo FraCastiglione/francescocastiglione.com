@@ -237,3 +237,57 @@ test('mobile navigation opens and reaches the CV', async ({ page }) => {
   await page.getByLabel('Open navigation').click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'CV' })).toBeVisible();
 });
+
+test('city search matches the project record in cards and list views', async ({ page }) => {
+  await page.goto('/projects/');
+  const search = page.getByRole('searchbox', { name: 'Search projects' });
+  for (const [query, id] of [
+    ['Catania', 'one-tour-for-europe'],
+    ['MILAN', 'one-tour-for-europe'],
+    ['Forli', 'one-tour-for-europe'],
+    ['Åmål', 'seeds-of-solidarity'],
+    ['amal', 'seeds-of-solidarity'],
+  ]) {
+    await search.fill(query);
+    for (const view of ['cards', 'list']) {
+      await page.locator(`[data-project-view="${view}"]`).click();
+      await expect(page.locator(`[data-view-panel="${view}"] [data-project-item][data-project-id="${id}"]`)).toBeVisible();
+    }
+  }
+});
+
+test('the last mobile navigation link is reachable in landscape', async ({ page }) => {
+  for (const height of [320, 390]) {
+    await page.setViewportSize({ width: 844, height });
+    await page.goto('/');
+    await page.locator('.site-header__menu summary').click();
+    const contact = page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Get in touch' });
+    await contact.scrollIntoViewIfNeeded();
+    await expect(contact).toBeInViewport({ ratio: 0.99 });
+    await contact.click();
+    await expect(page).toHaveURL(/\/contact\/$/);
+  }
+});
+
+test('public certificate copies identify redactions and keep their download links', async ({ page }) => {
+  await page.goto('/certificates/');
+  for (const id of ['lunaria-participation-certificate', 'flowrest-youth-exchange-youthpass', 'worker-health-safety-general-training']) {
+    const card = page.locator(`#certificate-${id}`);
+    await expect(card.getByText(/Personal details redacted/)).toBeVisible();
+    await expect(card.getByRole('link', { name: 'Download' })).toHaveAttribute('href', `/documents/certificates/${id}.pdf`);
+  }
+});
+
+test('social image metadata matches the image for portrait, landscape and default cards', async ({ page }) => {
+  for (const href of ['/', '/news/a-first-step-into-slovene-and-life-in-slovenia/', '/news/eu-youth-stakeholders-group-march-2025/']) {
+    await page.goto(href);
+    const dimensions = await page.evaluate(async () => {
+      const image = new Image();
+      image.src = new URL(document.querySelector<HTMLMetaElement>('meta[property="og:image"]')!.content).pathname;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    });
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', String(dimensions[0]));
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', String(dimensions[1]));
+  }
+});

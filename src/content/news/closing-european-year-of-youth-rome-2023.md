@@ -35,4 +35,4 @@ The closing ceremony also marked the transition towards the 2023 European Year o
 
 The end of the programme cycle did not feel like the end of the responsibility. It reinforced the importance of continuing to share opportunities, build bridges between institutions and communities, and create conditions in which young people can contribute rather than simply observe.
 
-Read the [official event overview](https://giovani2030.it/iniziativa/evento-di-chiusura-aeg-con-i-giovani-con-leuropa/) and the [National Youth Council report](https://consiglionazionalegiovani.it/cng/cerimonia-di-chiusura-dellanno-europeo-dei-giovani/).
+Read the [National Youth Council report on the closing ceremony](https://consiglionazionalegiovani.it/cng/cerimonia-di-chiusura-dellanno-europeo-dei-giovani/).

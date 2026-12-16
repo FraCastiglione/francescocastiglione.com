@@ -7,8 +7,8 @@ export const siteProfile = {
     'Francesco Castiglione works on EU-funded projects, European cooperation, youth participation, partnerships, and international mobility.',
   image: '/assets/francesco-castiglione.jpg',
   socialImage: '/assets/francesco-castiglione-social.jpg',
-  profileLastUpdated: '2026-09',
-  profileLastUpdatedLabel: 'September 2026',
+  profileLastUpdated: '2026-12',
+  profileLastUpdatedLabel: 'December 2026',
   erasmusPeriod: '2026–2027',
   erasmusStatusAsOf: 'September 2026',
 } as const;
