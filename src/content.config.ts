@@ -77,6 +77,7 @@ const certificates = defineCollection({
     previewImage: certificatePreviewPathSchema.optional(),
     previewAlt: z.string().optional(),
     documentStatus: z.enum(['private-review', 'public']).default('private-review'),
+    redacted: z.boolean().default(false),
     pageCount: z.number().int().positive().optional(),
     documentCount: z.number().int().positive().default(1),
     featured: z.boolean().default(false),

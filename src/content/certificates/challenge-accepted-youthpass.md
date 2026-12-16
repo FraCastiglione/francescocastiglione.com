@@ -22,9 +22,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/challenge-accepted-youthpass.pdf"
 previewImage: "/assets/certificates/challenge-accepted-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 2
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the course context, participation dates, and learning focus. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the course context, participation dates, and learning focus. The public copy has personal details redacted.

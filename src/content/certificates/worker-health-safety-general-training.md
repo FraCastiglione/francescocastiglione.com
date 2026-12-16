@@ -22,6 +22,7 @@ pdfPath: "/documents/certificates/worker-health-safety-general-training.pdf"
 previewImage: "/assets/certificates/worker-health-safety-general-training.jpg"
 previewAlt: "University of Trieste certificate for the general part of worker health and safety training"
 documentStatus: "public"
+redacted: true
 pageCount: 1
 documentCount: 1
 featured: false

@@ -27,9 +27,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/changing-the-world-from-my-neighbourhood-youthpass.pdf"
 previewImage: "/assets/certificates/changing-the-world-from-my-neighbourhood-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 3
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the 1 May–26 June 2021 volunteering period, host organisation, and learning outcomes. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the 1 May–26 June 2021 volunteering period, host organisation, and learning outcomes. The public copy has personal details redacted.

@@ -24,9 +24,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/gateway-youth-of-szecseny-youthpass.pdf"
 previewImage: "/assets/certificates/gateway-youth-of-szecseny-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 2
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the activity, learning context, and competences developed during the voluntary camp. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the activity, learning context, and competences developed during the voluntary camp. The public copy has personal details redacted.

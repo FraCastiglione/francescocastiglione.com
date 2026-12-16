@@ -24,9 +24,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/nordic-greens-youthpass.pdf"
 previewImage: "/assets/certificates/nordic-greens-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 1
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the 1–14 August 2021 volunteering activity, location, and areas of practical learning. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the 1–14 August 2021 volunteering activity, location, and areas of practical learning. The public copy has personal details redacted.

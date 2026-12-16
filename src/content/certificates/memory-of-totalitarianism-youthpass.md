@@ -24,6 +24,7 @@ pdfPath: "/documents/certificates/memory-of-totalitarianism-youthpass.pdf"
 previewImage: "/assets/certificates/memory-of-totalitarianism-youthpass.jpg"
 previewAlt: "First page of Francesco Castiglione's Memory of Totalitarianism Youthpass"
 documentStatus: "public"
+redacted: true
 pageCount: 2
 documentCount: 1
 featured: true
@@ -31,4 +32,4 @@ featured: true
 
 The certificate confirms participation in the Erasmus+ Youth Exchange in Budapest from 22 to 31 July 2026. The programme combined content-based workshops, group discussions, study visits, arts-based work, and international collaboration on multidisciplinary project results.
 
-The original two-page Youthpass is available to view or download above.
+The public copy has personal details redacted.

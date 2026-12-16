@@ -33,9 +33,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/seeds-of-solidarity-youthpass.pdf"
 previewImage: "/assets/certificates/seeds-of-solidarity-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 4
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the volunteering period, primary placement in Åmål, associated training locations, and learning outcomes. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the volunteering period, primary placement in Åmål, associated training locations, and learning outcomes. The public copy has personal details redacted.

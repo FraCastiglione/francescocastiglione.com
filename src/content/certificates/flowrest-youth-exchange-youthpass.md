@@ -25,6 +25,7 @@ pdfPath: "/documents/certificates/flowrest-youth-exchange-youthpass.pdf"
 previewImage: "/assets/certificates/flowrest-youth-exchange-youthpass.jpg"
 previewAlt: "First page of Francesco Castiglione's Flowrest Erasmus+ Youth Exchange Youthpass"
 documentStatus: "public"
+redacted: true
 pageCount: 2
 documentCount: 1
 featured: false

@@ -26,9 +26,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/ivs4life-online-training-youthpass.pdf"
 previewImage: "/assets/certificates/ivs4life-online-training-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 3
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the 16–20 June 2021 online learning activity and its focus on practical camp-leadership skills. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the 16–20 June 2021 online learning activity and its focus on practical camp-leadership skills. The public copy has personal details redacted.

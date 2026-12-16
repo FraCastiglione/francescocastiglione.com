@@ -22,6 +22,7 @@ pdfPath: "/documents/certificates/worker-health-safety-specific-low-risk-trainin
 previewImage: "/assets/certificates/worker-health-safety-specific-low-risk-training.jpg"
 previewAlt: "University of Trieste certificate for low-risk specific worker health and safety training"
 documentStatus: "public"
+redacted: true
 pageCount: 1
 documentCount: 1
 featured: false

@@ -24,9 +24,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/ivs4life-cross-cultural-facilitation-youthpass.pdf"
 previewImage: "/assets/certificates/ivs4life-cross-cultural-facilitation-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 3
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the training activity, programme dates, and learning outcomes. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the training activity, programme dates, and learning outcomes. The public copy has personal details redacted.

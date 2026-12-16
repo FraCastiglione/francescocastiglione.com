@@ -22,9 +22,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/lunaria-participation-certificate.pdf"
 previewImage: "/assets/certificates/lunaria-participation-certificate.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 1
 documentCount: 1
 featured: false
 ---
 
-The source documentation was checked to confirm the participation period, country, issuing organisation, and scope of the voluntary activity. Hollókő is supplied by the companion Youthpass for the same experience. The original certificate is available to view or download above.
+The source documentation was checked to confirm the participation period, country, issuing organisation, and scope of the voluntary activity. Hollókő is supplied by the companion Youthpass for the same experience. The public copy has personal details redacted.

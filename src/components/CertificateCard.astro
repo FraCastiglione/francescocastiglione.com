@@ -91,6 +91,7 @@ const publicDocuments = data.documentStatus === 'public'
     <div class="certificate-card__actions">
       {publicDocuments.length > 0 ? (
         <div class="certificate-card__documents">
+          {data.redacted && <small>Public copy · Personal details redacted</small>}
           {publicDocuments.map((document) => (
             <div class="certificate-card__document-actions">
               {publicDocuments.length > 1 && <span>{document.label}</span>}

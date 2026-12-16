@@ -25,9 +25,10 @@ relatedProjects:
 pdfPath: "/documents/certificates/mediathon-youthpass.pdf"
 previewImage: "/assets/certificates/mediathon-youthpass.jpg"
 documentStatus: "public"
+redacted: true
 pageCount: 2
 documentCount: 1
 featured: false
 ---
 
-The source Youthpass was reviewed to confirm the hybrid training format, Tallinn activity, participation dates, and learning outcomes. The original document is available to view or download above.
+The source Youthpass was reviewed to confirm the hybrid training format, Tallinn activity, participation dates, and learning outcomes. The public copy has personal details redacted.
