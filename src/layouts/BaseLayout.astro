@@ -1,7 +1,6 @@
 ---
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { imageMetadata } from 'astro/assets/utils';
+import sharp from 'sharp';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
@@ -31,8 +30,9 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
+// Use the full image dimensions, including orientation and tiled AVIF grids.
 const dimensions = socialImage.origin === Astro.site?.origin
-  ? await imageMetadata(await readFile(join('public', socialImage.pathname)), socialImage.pathname)
+  ? (await sharp(join('public', decodeURIComponent(socialImage.pathname))).metadata()).autoOrient
   : undefined;
 const safeStructuredData = structuredData && JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---

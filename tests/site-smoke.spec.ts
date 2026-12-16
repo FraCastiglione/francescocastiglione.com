@@ -278,8 +278,13 @@ test('public certificate copies identify redactions and keep their download link
   }
 });
 
-test('social image metadata matches the image for portrait, landscape and default cards', async ({ page }) => {
-  for (const href of ['/', '/news/a-first-step-into-slovene-and-life-in-slovenia/', '/news/eu-youth-stakeholders-group-march-2025/']) {
+test('social image metadata matches default, portrait, landscape and tiled AVIF images', async ({ page }) => {
+  for (const href of [
+    '/',
+    '/news/a-first-step-into-slovene-and-life-in-slovenia/',
+    '/news/eu-youth-stakeholders-group-march-2025/',
+    '/news/volunteering-in-amal-autumn-break-at-the-library/',
+  ]) {
     await page.goto(href);
     const dimensions = await page.evaluate(async () => {
       const image = new Image();
