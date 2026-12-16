@@ -1,5 +1,8 @@
 ---
 const accountCode = import.meta.env.PUBLIC_GOATCOUNTER_CODE?.trim();
+if (accountCode && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(accountCode)) {
+  throw new Error('PUBLIC_GOATCOUNTER_CODE must be the site code without the hostname.');
+}
 const endpoint = accountCode ? `https://${accountCode}.goatcounter.com/count` : undefined;
 ---
 
